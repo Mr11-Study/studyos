@@ -5,6 +5,13 @@
 const { esc, PAGES } = App;
 
 const LOG = App.CHANGELOG = [
+  { v: "4.68.0", d: "2026-11-29", t: "IT-Infrastruktur: V5 und V6 aus der Vorlesung vom 27.11.", items: [
+    "Zwei neue Kapitel im Skriptum von IT-Infrastruktur: V5 „Virtual Machines & Virtual Networks“ (11 Lektionen) und V6 „Routing, Backup & Restore“ (7 Lektionen). Inhalt und Aufteilung kommen aus dem, was in der Vorlesung gesagt wurde. Was nur auf den Folien steht, ist zugeklappt und wird nicht abgefragt.",
+    "8 neue Rechner und Simulatoren zum Ausprobieren: VM-Namen entschlüsseln (z. B. D4ads_v6), was eine „ausgeschaltete“ VM kostet, Subnetz-Rechner mit den 5 reservierten Adressen, NSG-Regeln mit First Match, welche Route gewinnt, Datenverlust und Ausfallzeit (RPO/RTO), Full/inkrementell/differenziell und ein Recovery-Points-Rechner mit dem Beispiel aus der Vorlesung.",
+    "5 neue Animationen: vier Wege auf eine VM (Public IP, Jump Host, Bastion, Just-in-Time), Live Migration, Peering ist nicht transitiv, das Routing-Beispiel von Microsoft Learn und das Freitag-Szenario mit Ransomware.",
+    "Über 360 neue Übungsfragen, 63 Lernkarten und 104 neue Quick-Test-Fragen (davon 11 längere Fallfragen). Im Quick-Test lassen sich V5 und V6 einzeln auswählen.",
+    "Infrastructure as Code kommt erst in der nächsten Einheit dran und ist deshalb noch nicht dabei."
+  ] },
   { v: "4.67.0", d: "2026-11-23", t: "Projektmanagement: mehr Netzpläne, mehr Grafiken, Prüfung repariert", items: [
     "Prüfung repariert: Nach 15 bis 30 Sekunden flog man aus der Netzplan-Prüfung und landete wieder auf der Startseite. Grund war der Abgleich mit dem zweiten Gerät im Hintergrund, der die Seite neu gezeichnet hat. Jetzt bleibt man im laufenden Versuch, und Antworten eines alten Versuchs mischen sich nicht mehr in einen neuen. Dasselbe gilt für die BWL-Altprüfung.",
     "Lösungsblatt zur Netzplan-Prüfung: ausgefüllter Netzplan mit kritischem Pfad, derselbe Plan als Balkenplan und jede Aufgabe mit Lösung und Lösungsweg. Für das Original vom 10.03.2023, für den letzten Versuch, im Lernmodus und nach der Abgabe. Lässt sich drucken oder als PDF speichern.",
