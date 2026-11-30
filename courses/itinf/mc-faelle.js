@@ -420,8 +420,86 @@ M("itfb1-6", "vo1-gran", "Lisa isst jeden Arbeitstag mittags eine Pizza. Ihr Bru
   ["Der Workload des Bruders ist unvorhersehbar mit p/a ≈ 17,1.", true],
   ["Für den Bruder darf der Anbieter bis zu 17-mal so viel verlangen.", true],
   ["Bei beiden lohnt sich ein eigener Pizzaofen gleich stark.", false]
-], "Kostenvorteile entstehen aus dem Workload.")
-
+], "Kostenvorteile entstehen aus dem Workload."),
+/* ---- V5 · Vorlesung 27.11. Vormittag (Fallfragen) ---- */
+M("itfb5-1", "vo5-state", "Ein Student fährt seine Übungs-VM jeden Abend mit „shutdown now“ im Betriebssystem herunter und wundert sich, dass die Rechnung trotzdem weiterläuft. Außerdem hat er Notizen auf Laufwerk D: (Temporary Storage) gespeichert. Welche Aussagen stimmen?", [
+  ["Die VM bleibt nach dem Herunterfahren im OS auf dem Server alloziert, Compute wird weiter verrechnet.", true],
+  ["Erst ein Stop im Portal (deallocated) beendet die Compute-Kosten.", true],
+  ["Auch nach dem Deallocate kosten die Disks und eine Standard Public IP weiter.", true],
+  ["Nach einem Deallocate und Neustart sind die Notizen auf D: wahrscheinlich weg, weil die VM meist auf einem anderen Server landet.", true],
+  ["Laufwerk D: ist eine Managed Disk und deshalb sicher.", false, "Die Temp-Disk liegt im physischen Server."]
+], ""),
+M("itfb5-2", "vo5-size", "Ein Team soll für eine kleine Datenbank eine VM wählen. Im Angebot stehen Standard_E4as_v5 und Standard_D4s_v6. Welche Aussagen stimmen?", [
+  ["Die E-Familie hat mit Faktor 8 viel RAM pro vCPU und passt zu Datenbanken.", true],
+  ["Das „a“ bei E4as_v5 steht für einen AMD-Prozessor, D4s_v6 läuft auf Intel.", true],
+  ["Beide haben 4 vCPUs.", true],
+  ["D4s_v6 hat eine lokale Temp-Disk, weil ein „s“ im Namen steht.", false, "Die Temp-Disk zeigt das „d“."],
+  ["Die Größe kann man später nie mehr ändern.", false, "Geht, braucht aber einen Neustart."]
+], ""),
+M("itfb5-3", "vo5-conn", "Ein Admin will drei Webserver verwalten, die nur private IPs haben. Bisher hat jede VM eine Public IP mit offenem Port 22. Welche Empfehlungen aus dem Vortrag passen?", [
+  ["Azure Bastion: Zugriff im Browser nach Entra-Login, die VMs brauchen keine Public IP.", true],
+  ["Ein gehärteter Jump Host in eigenem Subnetz, nur Port 22 von der Admin-IP, Weiterverbindung mit ssh -J.", true],
+  ["Just-in-Time-Zugriff, der Port 22 nur auf Anfrage und zeitlich begrenzt öffnet.", true],
+  ["Public IP mit offenem Port 22 auf jeder VM ist für den Produktivbetrieb der beste Weg.", false, "Nur für schnelle Tests."],
+  ["Mit der Developer-SKU von Bastion können drei Admins gleichzeitig arbeiten.", false, "Nur eine Verbindung gleichzeitig."]
+], ""),
+M("itfb5-4", "vo5-vnet", "Eine Firma plant ein VNet 10.0.0.0/16 mit einem Subnetz 10.0.1.0/26 für Webserver. Eine neue VM ohne Public IP soll Updates aus dem Internet laden. Welche Aussagen stimmen?", [
+  ["Im /26 bleiben nach den 5 reservierten Adressen 59 nutzbar.", true],
+  ["10.0.1.1 ist das Default Gateway, 10.0.1.2 und 10.0.1.3 gehören zum Azure-DNS.", true],
+  ["Ohne expliziten Outbound-Weg kommt die VM nicht ins Internet, bevorzugt ist ein NAT Gateway.", true],
+  ["Über das NAT Gateway kann man die VM auch von außen erreichen.", false, "Nur ausgehend."],
+  ["Das VNet kann sich über mehrere Regionen spannen.", false]
+], ""),
+M("itfb5-5", "vo5-nsg", "An einer VM hängt eine NSG mit „100 Allow RDP 3389“. Ein Kollege hängt zusätzlich eine NSG mit nur den Default-Regeln an die Netzwerkkarte. Danach kommt RDP aus dem Internet nicht mehr durch. Welche Aussagen erklären das?", [
+  ["Hängen an Subnetz und NIC NSGs, müssen beide den Verkehr erlauben.", true],
+  ["In der NIC-NSG greift für RDP aus dem Internet DenyAllInBound.", true],
+  ["Empfohlen ist eine NSG pro Subnetz statt Subnetz- und NIC-NSG zu kombinieren.", true],
+  ["Mit Effective security rules an der NIC sieht man das kombinierte Ergebnis.", true],
+  ["Die NIC-NSG wird ignoriert, sobald eine Subnetz-NSG existiert.", false]
+], ""),
+M("itfb5-6", "vo5-dns", "Drei VNets: Spoke A und Spoke C sind jeweils mit dem Hub B gepeert. Eine VM in A soll eine VM in C erreichen. Welche Aussagen stimmen?", [
+  ["Ohne weitere Maßnahmen klappt es nicht, weil Peering nicht transitiv ist.", true],
+  ["Man kann A und C direkt peeren.", true],
+  ["Oder der Verkehr läuft über eine NVA im Hub, die IP Forwarding braucht, mit UDRs in den Spokes.", true],
+  ["Dass A und C sich nicht sehen, kann sogar gewollt sein, damit alles über die zentrale Firewall läuft.", true],
+  ["Peering geht nur innerhalb einer Region und einer Subscription.", false]
+], ""),
+/* ---- V6 · Vorlesung 27.11. Nachmittag (Fallfragen) ---- */
+M("itfb6-1", "vo6-route", "Eine VM im Subnetz 10.10.1.0/24 sendet an 10.10.2.5. In der Route Table gibt es die System Routes 10.10.0.0/16 (Virtual network), 0.0.0.0/0 (Internet), 10.0.0.0/8 (None) und die UDR 10.10.2.0/24 → Virtual appliance. Welche Aussagen stimmen?", [
+  ["Der Traffic geht über die Virtual Appliance, weil /24 das längste passende Präfix ist.", true],
+  ["Auch 10.10.0.0/16, 10.0.0.0/8 und 0.0.0.0/0 passen, verlieren aber.", true],
+  ["Ein Ziel 10.10.5.4 ginge dagegen direkt über Virtual network.", true],
+  ["Der Traffic wird verworfen, weil 10.0.0.0/8 None ist.", false],
+  ["Die Reihenfolge in der Route Table entscheidet.", false]
+], ""),
+M("itfb6-2", "vo6-route", "Ein Backend-Subnetz soll nicht direkt ins Internet. Der Admin legt eine Route Table mit 0.0.0.0/0 → Virtual appliance an. Welche Aussagen stimmen?", [
+  ["Die Route Table muss dem Backend-Subnetz zugeordnet werden.", true],
+  ["Die System Route 0.0.0.0/0 → Internet wird für dieses Subnetz Invalid.", true],
+  ["Aller Internetverkehr des Backends läuft danach durch die Firewall.", true],
+  ["Die Route Table gilt automatisch für das ganze VNet.", false, "Zuordnung pro Subnetz."],
+  ["Bei gleichem Präfix gewinnt die System Route.", false]
+], ""),
+M("itfb6-3", "vo6-req", "Ein Webshop mit Bezahlsystem und ein interner Fileserver sollen abgesichert werden. Die Geschäftsführung fragt, wer die Ziele festlegt und welche realistisch sind. Welche Aussagen passen zum Vortrag?", [
+  ["RPO und RTO legt das Business fest, nicht die IT.", true],
+  ["Für das Bezahlsystem ist ein RPO im Minutenbereich sinnvoll, für den Fileserver reicht eher ein Arbeitstag.", true],
+  ["Für ein RPO von Minuten reicht Azure VM Backup nicht, dafür braucht es Replikation oder Log-Backups.", true],
+  ["Je kleiner RPO und RTO, desto teurer – es ist eine Kosten-Nutzen-Abwägung.", true],
+  ["Ein RPO von 5 Minuten schafft die Standard Policy von Azure VM Backup.", false, "Bestes RPO dort: 24 h."]
+], ""),
+M("itfb6-4", "vo6-repl", "Eine Firma macht jeden Sonntag ein Full Backup und an den anderen Tagen inkrementelle Backups. Am Freitag soll der Stand von Donnerstag wiederhergestellt werden, das Backup vom Mittwoch ist aber beschädigt. Welche Aussagen stimmen?", [
+  ["Für den Restore braucht man Full + alle Inkremente bis Donnerstag.", true],
+  ["Weil das Mittwochs-Glied fehlt, ist der Restore auf Donnerstag nicht mehr möglich.", true],
+  ["Mit differenziellen Backups bräuchte man nur Full + das Donnerstags-Backup.", true],
+  ["Darum gilt: Backups regelmäßig testweise wiederherstellen (0 Fehler beim Restore-Test).", true],
+  ["Ein inkrementelles Backup enthält immer alle Änderungen seit dem letzten Full.", false, "Das ist differenziell."]
+], ""),
+M("itfb6-5", "vo6-prot", "Ein Angreifer hat Admin-Rechte auf eine Subscription erlangt und will vor der Verschlüsselung die Backups im Recovery Services Vault löschen. Welche Maßnahmen helfen?", [
+  ["Enhanced Soft Delete: Gelöschte Backups bleiben 14 bis 180 Tage wiederherstellbar.", true],
+  ["Ein Immutable Vault verhindert das Löschen und Verkürzen der Retention.", true],
+  ["Multi-User Authorization: kritische Aktionen brauchen eine zweite Person über einen Resource Guard in einer anderen Subscription.", true],
+  ["Eine unveränderbare oder Offline-Kopie nach 3-2-1-1-0.", true],
+  ["Die Replik im zweiten Rechenzentrum, weil sie nie mitverändert wird.", false]
+], "")
 ];
 (X.itinf = X.itinf || []).push({ id: "itinf-mc-faelle", questions });
 })();

@@ -362,23 +362,23 @@ const FF = "Folien-Fassung · Cloud Concepts";
     ]
   },
 
-  /* Kapitel-Reihenfolge: V1–V4 nach Vorlesungsdatum, danach Folien-Kapitel und Ergänzungen. */
+  /* Kapitel-Reihenfolge: V1–V6 nach Vorlesungsdatum (V5/V6 = itlw5/itlw6 aus v5-/v6-vorlesung.js), danach Folien-Kapitel und Ergänzungen. */
   worldPatch: {
     itvw4: { n: 4 },
-    itvw3: { n: 5 },
-    itvw2: { n: 6 },
-    itgw1: { n: 7, title: FF + " · Was ist die Cloud?", sub: "Die Folien zu V1 im Detail: Definition, NIST, Deployment-Modelle",
+    itvw3: { n: 7 },
+    itvw2: { n: 8 },
+    itgw1: { n: 9, title: FF + " · Was ist die Cloud?", sub: "Die Folien zu V1 im Detail: Definition, NIST, Deployment-Modelle",
       boss: { id: "boss-itgw1", title: "Kapiteltest: " + FF + " · Cloud-Modelle", topics: ["itg-def", "itg-nist", "itg-deploy"] } },
-    itgw2: { n: 8, title: FF + " · Bare Metal bis Serverless", sub: "Die Folien zu V1 im Detail: Webshop, VMs, Container, Functions",
+    itgw2: { n: 10, title: FF + " · Bare Metal bis Serverless", sub: "Die Folien zu V1 im Detail: Webshop, VMs, Container, Functions",
       boss: { id: "boss-itgw2", title: "Kapiteltest: " + FF + " · Bare Metal bis Serverless", topics: ["itg-virt", "itg-faas"] } },
-    itgw3: { n: 9, title: FF + " · Service-Modelle & SLAs", sub: "Die Folien zu V1 im Detail: IaaS, PaaS, SaaS, Shared Responsibility, Benefits, SLAs",
+    itgw3: { n: 11, title: FF + " · Service-Modelle & SLAs", sub: "Die Folien zu V1 im Detail: IaaS, PaaS, SaaS, Shared Responsibility, Benefits, SLAs",
       boss: { id: "boss-itgw3", title: "Kapiteltest: " + FF + " · Service-Modelle & SLAs", topics: ["itg-svc", "itg-shared", "itg-sla"] } },
-    itgw4: { n: 10, title: FF + " · Cloud Economics", sub: "Die Folien zu V1 im Detail: Skaleneffekte, Workloads, p/a, dazu Pricing aus V2",
+    itgw4: { n: 12, title: FF + " · Cloud Economics", sub: "Die Folien zu V1 im Detail: Skaleneffekte, Workloads, p/a, dazu Pricing aus V2",
       boss: { id: "boss-itgw4", title: "Kapiteltest: " + FF + " · Cloud Economics", topics: ["itg-scale", "itg-workload", "itg-pa", "itg-cost"] } },
-    itgw5: { n: 11, title: FF + " · Markt, Risiken & Souveränität", sub: "Die Folien 71–88 im Detail – im Vortrag am 8.10. (V2) besprochen",
+    itgw5: { n: 13, title: FF + " · Markt, Risiken & Souveränität", sub: "Die Folien 71–88 im Detail – im Vortrag am 8.10. (V2) besprochen",
       boss: { id: "boss-itgw5", title: "Kapiteltest: " + FF + " · Markt, Risiken, Regulierung", topics: ["itg-dist", "itg-reg"] } },
-    itgw6: { n: 12 },
-    itxw: { n: 13 }
+    itgw6: { n: 14 },
+    itxw: { n: 15 }
   },
 
   questions: [
