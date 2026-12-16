@@ -499,6 +499,71 @@ M("itfb6-5", "vo6-prot", "Ein Angreifer hat Admin-Rechte auf eine Subscription e
   ["Multi-User Authorization: kritische Aktionen brauchen eine zweite Person über einen Resource Guard in einer anderen Subscription.", true],
   ["Eine unveränderbare oder Offline-Kopie nach 3-2-1-1-0.", true],
   ["Die Replik im zweiten Rechenzentrum, weil sie nie mitverändert wird.", false]
+], ""),
+/* ---------- V7 · Infrastructure as Code (Vorlesung 27.11., Abschnitt 4) ---------- */
+M("itfb7-1", "vo7-decl", "Ein Admin hat ein Bash-Skript, das mit der Azure CLI eine Resource Group, ein VNet und drei VMs anlegt. Nach der zweiten VM bricht die Verbindung ab. Er startet das Skript neu. Welche Aussagen passen zum Vortrag?", [
+  ["Das Skript ist imperativ: Es läuft stur von oben nach unten und kennt den Ausgangszustand nicht.", true],
+  ["Weil die create-Befehle der CLI PUT verwenden, laufen die bereits erledigten Schritte in der Regel ohne Fehler noch einmal durch.", true],
+  ["Mit Bicep oder Terraform würde das Werkzeug vorher den State prüfen und nur die fehlende VM anlegen.", true],
+  ["Wäre das Skript in Az PowerShell mit New-Az… geschrieben, bräche es beim ersten bereits vorhandenen Objekt typischerweise mit einem Fehler ab.", true],
+  ["Die Azure CLI merkt sich automatisch, bis wohin das Skript gekommen ist, und setzt dort fort.", false]
+], ""),
+M("itfb7-2", "vo7-idem", "In einem Team ist das Webshop-VNet in Terraform beschrieben. Eine Kollegin öffnet am Freitag „nur schnell“ im Portal einen Port in der NSG. Am Montag läuft die Pipeline mit terraform plan und apply. Welche Aussagen stimmen?", [
+  ["Die Portal-Änderung ist Drift.", true],
+  ["Der Plan zeigt die Abweichung zwischen Code und tatsächlichem Zustand.", true],
+  ["Das Apply setzt die NSG auf den Stand im Code zurück, der Port ist danach wieder zu.", true],
+  ["Richtig wäre gewesen, den Port im Code zu ändern und per Pull Request freigeben zu lassen.", true],
+  ["Terraform schreibt die Portal-Änderung automatisch in die .tf-Datei zurück.", false]
+], ""),
+M("itfb7-3", "vo7-modes", "In der Resource Group rg-shop liegen ein Storage Account, eine VM und eine händisch angelegte Test-Datenbank. Das Bicep-Template enthält nur Storage Account und VM. Es wird mit az deployment group create im Default-Modus deployt. Welche Aussagen stimmen?", [
+  ["Der Default-Modus ist Incremental: Die Test-Datenbank bleibt bestehen.", true],
+  ["Im Modus Complete würde die Test-Datenbank gelöscht.", true],
+  ["Microsoft empfiehlt Complete nicht mehr; ein Deployment Stack merkt sich stattdessen, welche Ressourcen ihm gehören.", true],
+  ["Im Default-Modus wird alles gelöscht, was nicht im Template steht.", false],
+  ["Die händisch angelegte Datenbank wird automatisch ins Template übernommen.", false]
+], ""),
+M("itfb7-4", "vo7-tf", "Ein Start-up will heute in Azure starten, schließt aber nicht aus, später auch AWS zu nutzen. Es fragt, ob es Bicep oder Terraform/OpenTofu nehmen soll. Welche Aussagen passen zum Vortrag?", [
+  ["Mit Terraform oder OpenTofu fällt ein späterer Plattformwechsel leichter.", true],
+  ["Die Terraform-Dateien für Azure lassen sich trotzdem nicht 1:1 auf AWS übernehmen, weil sich die APIs unterscheiden.", true],
+  ["Bicep ist die bessere Wahl, weil es auch AWS unterstützt.", false],
+  ["Terraform braucht für jede Plattform eine eigene Sprache.", false, "Die Sprache HCL ist überall gleich."],
+  ["OpenTofu kann keine Azure-Ressourcen anlegen.", false]
+], ""),
+/* ---------- V8 · App Services (Foliensatz GL 7) ---------- */
+M("itfb8-1", "vo8-scale", "Ein Online-Shop läuft auf einem Basic-Plan (B1). Zu Weihnachten soll er automatisch mitwachsen, und neue Versionen sollen ohne Downtime über einen Staging-Slot live gehen. Welche Aussagen stimmen?", [
+  ["Basic bietet weder Autoscale noch Deployment Slots.", true],
+  ["Ein Wechsel auf Standard (Scale up) bringt Autoscale und bis zu 5 Slots.", true],
+  ["Autoscale-Regeln können nach CPU, Speicher oder HTTP-Requests und nach Zeitplan skalieren.", true],
+  ["Man darf nicht vergessen, nach dem Ansturm wieder zu skalieren (Scale in).", true],
+  ["Mit Basic kann man einfach die Instanzzahl per Autoscale auf 20 erhöhen.", false]
+], ""),
+M("itfb8-2", "vo8-kv", "Eine Node.js-App liest ihr Datenbank-Passwort bisher aus einer App Setting im Klartext. Es soll künftig im Key Vault liegen. Welche Schritte passen zur Folie?", [
+  ["Die system-assigned Managed Identity der App einschalten (az webapp identity assign).", true],
+  ["Der Identität die Rolle Key Vault Secrets User auf den Vault der eigenen Umgebung geben.", true],
+  ["Die App Setting auf @Microsoft.KeyVault(SecretUri=…) umstellen – der Code liest weiter process.env.DB_PASSWORD.", true],
+  ["Der App die Rolle Key Vault Administrator geben, damit sicher alles funktioniert.", false],
+  ["Das Passwort zusätzlich in die server.js schreiben, falls der Vault ausfällt.", false]
+], ""),
+M("itfb8-3", "vo8-slot", "Production und Staging haben je eine eigene Datenbank. Nach dem Swap stellt das Team fest, dass Production jetzt auf die Staging-Datenbank schreibt. Welche Aussagen stimmen?", [
+  ["Die Connection String war nicht als Deployment Slot Setting (sticky) markiert und ist mitgewandert.", true],
+  ["Custom Domains und Managed Identities wären ebenfalls mitgewandert.", false, "Die bleiben beim Slot."],
+  ["Das passiert nur bei Auto Swap.", false],
+  ["Swaps lassen sich grundsätzlich nicht rückgängig machen.", false, "Man kann zurückswappen."],
+  ["Die Datenbank wurde beim Swap kopiert.", false]
+], ""),
+M("itfb8-4", "vo8-ai", "Seit einer Stunde melden Kundinnen Fehler im Checkout. Die App hat Application Insights per Autoinstrumentierung und eine Diagnostic Setting zu Log Analytics. Welche Schritte helfen?", [
+  ["Unter Failures die fehlgeschlagenen Requests und Exceptions gruppiert ansehen.", true],
+  ["Per Transaction search eine fehlerhafte Anfrage über die operation_Id End-to-End verfolgen.", true],
+  ["In KQL requests | where success == false | summarize count() by name, resultCode abfragen.", true],
+  ["Künftig einen Alert auf Http5xx > 10 in 5 Minuten mit Action Group und Owner anlegen.", true],
+  ["Im Log Stream nachsehen, was in Log Analytics gespeichert ist.", false, "Der Log Stream ist lokal, nichts geht nach Log Analytics."]
+], ""),
+M("itfb8-5", "vo8-net", "Ein Frontend (öffentliche Web-App) soll eine Backend-API aufrufen, die aus dem Internet nicht erreichbar sein darf. Welche Konfiguration passt zum Szenario der Folie?", [
+  ["Das Backend bekommt einen Private Endpoint und „Public network access: disabled“.", true],
+  ["Das Frontend bekommt VNet Integration in ein eigenes, leeres, an Microsoft.Web/serverFarms delegiertes Subnetz.", true],
+  ["Eine private DNS-Zone privatelink.azurewebsites.net wird mit dem VNet verknüpft.", true],
+  ["Das Frontend braucht für den Aufruf einen Private Endpoint, weil das Outbound ist.", false, "Outbound = VNet Integration."],
+  ["VNet Integration am Backend macht es aus dem VNet erreichbar.", false]
 ], "")
 ];
 (X.itinf = X.itinf || []).push({ id: "itinf-mc-faelle", questions });

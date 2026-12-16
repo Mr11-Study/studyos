@@ -5,6 +5,12 @@
 const { esc, PAGES } = App;
 
 const LOG = App.CHANGELOG = [
+  { v: "4.69.0", d: "2026-12-16", t: "IT-Infrastruktur: Infrastructure as Code (V7) und App Services (V8)", items: [
+    "Neues Kapitel V7 „Infrastructure as Code“ (7 Lektionen) aus dem letzten Teil der Vorlesung vom 27.11.: Pets vs. Cattle, Snowflake-, Phoenix- und Immutable Server, imperativ vs. deklarativ, Idempotenz, What-if und Plan, Drift, ARM-Templates, Bicep, Deployment-Modi und Deployment Stacks, Terraform und OpenTofu.",
+    "Neues Kapitel V8 „App Services“ (10 Lektionen) aus dem Foliensatz GL 7: App Service Plan und Tiers, Scale up/out und Autoscale, Node.js deployen, App Settings, Managed Identity und Key Vault, Deployment Slots und Swap, CORS und Custom Domains, Monitoring mit Application Insights und KQL, Private Endpoint vs. VNet Integration. Zu V8 gibt es noch kein Vortragsskript, deshalb kommt hier alles aus den Folien.",
+    "10 neue Simulatoren und Animationen: Wegbeschreibung imperativ vs. deklarativ, was beim zweiten Lauf eines abgebrochenen Skripts passiert, Incremental/Complete/Stack, ein Terraform-Plan zum Durchspielen, Tier-Finder, Autoscale mit und ohne Scale in, Key-Vault-Referenz, was beim Slot-Swap mitwandert, Health Check und das Two-Tier-Szenario mit Private Endpoint.",
+    "Über 340 neue Übungsfragen, 54 Lernkarten und 104 neue Quick-Test-Fragen (davon 9 längere Fallfragen). Im Quick-Test lassen sich V7 und V8 einzeln auswählen."
+  ] },
   { v: "4.68.0", d: "2026-11-29", t: "IT-Infrastruktur: V5 und V6 aus der Vorlesung vom 27.11.", items: [
     "Zwei neue Kapitel im Skriptum von IT-Infrastruktur: V5 „Virtual Machines & Virtual Networks“ (11 Lektionen) und V6 „Routing, Backup & Restore“ (7 Lektionen). Inhalt und Aufteilung kommen aus dem, was in der Vorlesung gesagt wurde. Was nur auf den Folien steht, ist zugeklappt und wird nicht abgefragt.",
     "8 neue Rechner und Simulatoren zum Ausprobieren: VM-Namen entschlüsseln (z. B. D4ads_v6), was eine „ausgeschaltete“ VM kostet, Subnetz-Rechner mit den 5 reservierten Adressen, NSG-Regeln mit First Match, welche Route gewinnt, Datenverlust und Ausfallzeit (RPO/RTO), Full/inkrementell/differenziell und ein Recovery-Points-Rechner mit dem Beispiel aus der Vorlesung.",

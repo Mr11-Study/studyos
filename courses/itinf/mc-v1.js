@@ -20,6 +20,8 @@ const F1 = ["itv-mgmt", "itv-policy", "itv-iam", "itv-loa", "itv-entra", "itv-us
 const F2 = ["itv-region", "itv-az", "itv-green", "itv-rg", "itv-tools"];
 const V5 = ["vo5-disk", "vo5-iaas", "vo5-size", "vo5-state", "vo5-conn", "vo5-avail", "vo5-scale", "vo5-vnet", "vo5-ip", "vo5-nsg", "vo5-dns"];
 const V6 = ["vo6-review", "vo6-route", "vo6-hub", "vo6-req", "vo6-repl", "vo6-azbk", "vo6-prot"];
+const V7 = ["vo7-why", "vo7-what", "vo7-decl", "vo7-idem", "vo7-arm", "vo7-modes", "vo7-tf"];
+const V8 = ["vo8-plan", "vo8-scale", "vo8-node", "vo8-conf", "vo8-kv", "vo8-slot", "vo8-sec", "vo8-obs", "vo8-ai", "vo8-net"];
 const V4 = ["itv-adm", "itv-sfund", "itv-arch", "itv-sa", "itv-red", "itv-blob", "itv-svc", "itv-sec", "itv-prot"];
 
 const questions = [
@@ -651,7 +653,7 @@ M("itm1-137", "itg-reg", "Welche Anbieter nennt die Folie als europäische oder 
   id: "itinf-mc-v1",
   course: {
     exam: "quicktest", multiOnly: true,
-    quicktest: { units: [{ id: "v1", title: "V1 · Vorlesung 28.09.: Was ist die Cloud?", topics: V1 }, { id: "v2", title: "V2 · Vorlesung 8.10.: Kosten, Regeln, Risiken & Recht", topics: V2 }, { id: "v3", title: "V3 · Vorlesung 13.10.: Rechenzentren, Regionen & Resource Groups", topics: V3 }, { id: "v4", title: "V4 · Vorlesung 2.11.: Rollen & Storage", topics: V4 }, { id: "v5", title: "V5 · Vorlesung 27.11.: Virtual Machines & Virtual Networks", topics: V5 }, { id: "v6", title: "V6 · Vorlesung 27.11.: Routing, Backup & Restore", topics: V6 }, { id: "f1", title: "Nur Folien · Governance & Identität (ohne Vortragsskript)", topics: F1 }, { id: "f2", title: "Folien-Fassung · Azure Datacenter (inkl. Tags, ARM, Werkzeuge)", topics: F2 }, { id: "f3", title: "Folien-Fassung · Cloud Concepts (Folie 1–88 im Detail)", topics: F3 }] },
+    quicktest: { units: [{ id: "v1", title: "V1 · Vorlesung 28.09.: Was ist die Cloud?", topics: V1 }, { id: "v2", title: "V2 · Vorlesung 8.10.: Kosten, Regeln, Risiken & Recht", topics: V2 }, { id: "v3", title: "V3 · Vorlesung 13.10.: Rechenzentren, Regionen & Resource Groups", topics: V3 }, { id: "v4", title: "V4 · Vorlesung 2.11.: Rollen & Storage", topics: V4 }, { id: "v5", title: "V5 · Vorlesung 27.11.: Virtual Machines & Virtual Networks", topics: V5 }, { id: "v6", title: "V6 · Vorlesung 27.11.: Routing, Backup & Restore", topics: V6 }, { id: "v7", title: "V7 · Vorlesung 27.11.: Infrastructure as Code", topics: V7 }, { id: "v8", title: "V8 · App Services (Foliensatz GL 7)", topics: V8 }, { id: "f1", title: "Nur Folien · Governance & Identität (ohne Vortragsskript)", topics: F1 }, { id: "f2", title: "Folien-Fassung · Azure Datacenter (inkl. Tags, ARM, Werkzeuge)", topics: F2 }, { id: "f3", title: "Folien-Fassung · Cloud Concepts (Folie 1–88 im Detail)", topics: F3 }] },
     examPrep: {
       format: "Keine Abschlussprüfung mehr: Zu jeder Einheit und Übung gibt es einen Quick-Test auf Deutsch. Fragen sind Multiple Choice mit fünf Antworten, von denen eine bis alle fünf richtig sein können. Es gibt Teilpunkte, die Wertung ist aber streng: Falsche Kreuze ziehen richtige wieder ab. Den Stil der Fragen kennst du aus einer alten Prüfung desselben Lehrteams (WS 2023/24): Definitionen mit ihren Eigenschaften, „Welche … sind richtig?“, Zuordnungen und Begründungen.",
       strategy: [
